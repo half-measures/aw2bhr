@@ -5137,6 +5137,15 @@ declares the global without `const`, a cast at the point of use is enough:
 `(*(struct Map *const *)&gFoo)->width`. `sub_08037A78` is the example: this
 form matched where hand-placed locals left two stack slots swapped.
 
+**Storing `&table[id]` in a pointer before reading a field changes the order of
+the lookup.** `table[id].type` read directly loads the table address first and
+then scales `id`. With `struct Unit *unit = &table[id];` followed by
+`unit->type`, `id` is scaled first and the table address is loaded after it.
+That one change can move the registers of the whole loop. `sub_08020754` is the
+example. It also shows that two identical `dst[i] = 1` arms, one on each side of
+the `= 0` arm, are worth writing out in full: the compiler merges them at the
+end, but only if both use the same registers.
+
 **A `volatile` shift COUNT is loaded before the shifted constant; a plain one
 after it.** One instruction's position, no size change, and it is the whole
 difference between `sub_0808AD24` matching and not:

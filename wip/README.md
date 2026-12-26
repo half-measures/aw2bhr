@@ -28,7 +28,7 @@ it yourself as described under Contributing in the main README.
 
 ## Functions
 
-63 functions, 30880 bytes, closest first. The score is the share of
+62 functions, 30672 bytes, closest first. The score is the share of
 bytes identical to the original. A byte count after it means the attempt
 compiles to a different size.
 
@@ -84,7 +84,6 @@ compiles to a different size.
 | [sub_08068A00](sub_08068A00/) | 196 | 44.9% | parked |
 | [sub_0803A2BC](sub_0803A2BC/) | 124 | 44.4% (best.c) | parked |
 | [sub_080546F0](sub_080546F0/) | 1060 | 44.2% (best.c) | parked |
-| [sub_08020754](sub_08020754/) | 208 | 44.2% (best.c) | parked |
 | [sub_0801E9B0](sub_0801E9B0/) | 824 | 44.0% (best.c) | parked |
 | [sub_0804CA98](sub_0804CA98/) | 416 | 42.8% (unverified) | parked |
 | [sub_0804BB74](sub_0804BB74/) | 324 | 42.0% | parked |
